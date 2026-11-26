@@ -9374,12 +9374,12 @@ begin
 
     Thread:=TWinsock2UDPServerThread(Thread.Next);
    end;
+
+  {Create Thread if none found}
+  if Result = nil then Result:=CreateThread((FLimit = 0) or (Count < FLimit),False);
  finally
   ReleaseLock;
  end;
-
- {Create Thread if none found}
- if Result = nil then Result:=CreateThread((FLimit = 0) or (Count < FLimit),False);
 end;
 
 {==============================================================================}
@@ -9389,19 +9389,24 @@ begin
  {}
  if AThread = nil then Exit;
 
- AThread.Data:=nil;
- AThread.Active:=False;
+ if not AcquireLock then Exit;
+ try
+  AThread.Data:=nil;
+  AThread.Active:=False;
 
- if Count > FMax then
-  begin
-   Remove(AThread);
-   TerminateThread(AThread);
-  end
- else
-  begin
-   {Signal Semaphore}
-   if FWait <> INVALID_HANDLE_VALUE then SemaphoreSignal(FWait);
-  end;
+  if Count > FMax then
+   begin
+    Remove(AThread);
+    TerminateThread(AThread);
+   end
+  else
+   begin
+    {Signal Semaphore}
+    if FWait <> INVALID_HANDLE_VALUE then SemaphoreSignal(FWait);
+   end;
+ finally
+  ReleaseLock;
+ end;
 end;
 
 {==============================================================================}
@@ -9747,12 +9752,12 @@ begin
 
     Buffer:=TWinsock2UDPServerBuffer(Buffer.Next);
    end;
+
+  {Create Buffer if none found}
+  if Result = nil then Result:=CreateBuffer(True,False);
  finally
   ReleaseLock;
  end;
-
- {Create Buffer if none found}
- if Result = nil then Result:=CreateBuffer(True,False);
 end;
 
 {==============================================================================}
@@ -9762,19 +9767,24 @@ begin
  {}
  if ABuffer = nil then Exit;
 
- ABuffer.Count:=0;
- ABuffer.Active:=False;
+ if not AcquireLock then Exit;
+ try
+  ABuffer.Count:=0;
+  ABuffer.Active:=False;
 
- if Count > FMax then
-  begin
-   Remove(ABuffer);
-   DeleteBuffer(ABuffer);
-  end
- else
-  begin
-   {Signal Semaphore}
-   if FWait <> INVALID_HANDLE_VALUE then SemaphoreSignal(FWait);
-  end;
+  if Count > FMax then
+   begin
+    Remove(ABuffer);
+    DeleteBuffer(ABuffer);
+   end
+  else
+   begin
+    {Signal Semaphore}
+    if FWait <> INVALID_HANDLE_VALUE then SemaphoreSignal(FWait);
+   end;
+ finally
+  ReleaseLock;
+ end;
 end;
 
 {==============================================================================}
