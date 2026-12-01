@@ -1,7 +1,7 @@
 {
 Raspberry Pi Sense HAT Driver.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -498,7 +498,7 @@ begin
          RPiSense.Framebuffer:=nil;
 
          {Check Default}
-         if RPiSenseDefault = THandle(PtrUInt(RPiSense)) then
+         if RPiSenseDefault = Handle then
           begin
            RPiSenseDefault:=INVALID_HANDLE_VALUE;
           end;

@@ -1,7 +1,7 @@
 {
 Generic I2C LCD Driver.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -328,7 +328,7 @@ begin
          I2CLCDDisplay.GPIO:=nil;
 
          {Check Default}
-         if I2CLCDDefault = THandle(PtrUInt(I2CLCDDisplay)) then
+         if I2CLCDDefault = Handle then
           begin
            I2CLCDDefault:=INVALID_HANDLE_VALUE;
           end;

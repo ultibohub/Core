@@ -1,7 +1,7 @@
 {
 Waveshare RPi LCD(A) 3.5" Driver.
 
-Copyright (C) 2025 - @rcla
+Copyright (C) 2026 - @rcla
 
 Arch
 ====
@@ -375,7 +375,7 @@ begin
          LCDA35LCD.Backlight:=nil;
 
          {Check Default}
-         if LCDA35Default = THandle(LCDA35LCD) then
+         if LCDA35Default = Handle then
           begin
            LCDA35Default:=INVALID_HANDLE_VALUE;
           end;

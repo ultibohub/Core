@@ -1,7 +1,7 @@
 {
 Adafruit 16x2 Character LCD + Keypad Driver.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -358,7 +358,7 @@ begin
          AF16x2LCDPlate.GPIO:=nil;
 
          {Check Default}
-         if AF16x2LCDDefault = THandle(AF16x2LCDPlate) then
+         if AF16x2LCDDefault = Handle then
           begin
            AF16x2LCDDefault:=INVALID_HANDLE_VALUE;
           end;

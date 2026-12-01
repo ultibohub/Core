@@ -1,7 +1,7 @@
 {
 Adafruit 1.9" 320x170 Color IPS TFT Display LCD Driver.
 
-Copyright (C) 2025 - EL Mahiri Nabil.
+Copyright (C) 2026 - EL Mahiri Nabil.
 
 Arch
 ====
@@ -343,7 +343,7 @@ begin
      IPSTFT19LCD.Framebuffer:=nil;
 
      {Check Default}
-     if IPSTFT19Default = THandle(IPSTFT19LCD) then
+     if IPSTFT19Default = Handle then
       begin
        IPSTFT19Default:=INVALID_HANDLE_VALUE;
       end;

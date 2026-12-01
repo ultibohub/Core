@@ -1,7 +1,7 @@
 {
 Adafruit PiTFT 2.8" LCD Driver.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -616,7 +616,7 @@ begin
            PiTFT28LCD.Backlight:=nil;
 
            {Check Default}
-           if PiTFT28Default = THandle(PiTFT28LCD) then
+           if PiTFT28Default = Handle then
             begin
              PiTFT28Default:=INVALID_HANDLE_VALUE;
             end;

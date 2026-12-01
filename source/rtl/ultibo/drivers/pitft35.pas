@@ -1,7 +1,7 @@
 {
 Adafruit PiTFT 3.5" LCD Driver.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -413,7 +413,7 @@ begin
              PiTFT35LCD.Backlight:=nil;
 
              {Check Default}
-             if PiTFT35Default = THandle(PiTFT35LCD) then
+             if PiTFT35Default = Handle then
               begin
                PiTFT35Default:=INVALID_HANDLE_VALUE;
               end;
