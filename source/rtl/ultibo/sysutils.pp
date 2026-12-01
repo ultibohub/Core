@@ -542,7 +542,7 @@ begin
   end;
 end;
 
-{$IF NOT DEFINED(FPC_STABLE) AND NOT DEFINED(FPC_LEGACY)}
+{$IF NOT DEFINED(FPC_PREVIOUS) AND NOT DEFINED(FPC_LEGACY)}
 function FileGetDateTimeInfo(const FileName: string; out DateTime: TDateTimeInfoRec; FollowLink: Boolean = True): Boolean;
 var
  Info:TSearchRec;
@@ -703,7 +703,7 @@ begin
   end;
 end;
 
-{$if defined(FPC_STABLE) or defined(FPC_LEGACY)}
+{$if defined(FPC_PREVIOUS) or defined(FPC_LEGACY)}
 function GetLocalTimeOffset(const DateTime: TDateTime; const InputIsUTC: Boolean; out Offset: Integer): Boolean;
 var
  IsDST:Boolean;

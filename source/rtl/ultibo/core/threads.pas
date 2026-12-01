@@ -1,7 +1,7 @@
 {
 Ultibo Threads interface unit.
 
-Copyright (C) 2024 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -2445,7 +2445,7 @@ function SysBasicEventCreate(EventAttributes:Pointer;AManualReset,InitialState:B
 procedure SysBasicEventDestroy(State:PEventState);
 procedure SysBasicEventResetEvent(State:PEventState);
 procedure SysBasicEventSetEvent(State:PEventState);
-{$if defined(FPC_STABLE) or defined(FPC_FIXES) or defined(FPC_LEGACY)}
+{$if defined(FPC_PREVIOUS) or defined(FPC_STABLE) or defined(FPC_FIXES) or defined(FPC_LEGACY)}
 function SysBasicEventWaitFor(Timeout:Cardinal;State:PEventState):LongInt;           {0=No Timeout}
 {$else}
 function SysBasicEventWaitFor(Timeout:Cardinal;State:PEventState;UseComWait:Boolean=False):LongInt;           {0=No Timeout}
@@ -24883,7 +24883,7 @@ begin
 end;
 
 {==============================================================================}
-{$if defined(FPC_STABLE) or defined(FPC_FIXES) or defined(FPC_LEGACY)}
+{$if defined(FPC_PREVIOUS) or defined(FPC_STABLE) or defined(FPC_FIXES) or defined(FPC_LEGACY)}
 function SysBasicEventWaitFor(Timeout:Cardinal;State:PEventState):LongInt;
 {$else}
 function SysBasicEventWaitFor(Timeout:Cardinal;State:PEventState;UseComWait:Boolean=False):LongInt;
