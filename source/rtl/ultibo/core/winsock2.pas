@@ -2029,7 +2029,7 @@ type
   procedure SetWaitTimeout(AWaitTimeout:LongWord);
 
   procedure CreateThreads;
-  function CreateThread(AForce,ASignal:Boolean):TWinsock2UDPServerThread;
+  function CreateThread(AForce,ASignal,AStart:Boolean):TWinsock2UDPServerThread;
   procedure TerminateThread(AThread:TWinsock2UDPServerThread);
  public
   {}
@@ -8926,7 +8926,8 @@ begin
   end
  else
   begin
-   Suspended:=True; {Suspend;} {Suspend is deprecated}
+   ThreadSleep(0);
+   if not Active then Suspended:=True; {Suspend;} {Suspend is deprecated}
   end;
 end;
 
@@ -9232,13 +9233,13 @@ begin
  {}
  while Count < FMin do
   begin
-   if CreateThread(False,True) = nil then Exit;
+   if CreateThread(False,True,True) = nil then Exit;
   end;
 end;
 
 {==============================================================================}
 
-function TWinsock2UDPServerThreads.CreateThread(AForce,ASignal:Boolean):TWinsock2UDPServerThread;
+function TWinsock2UDPServerThreads.CreateThread(AForce,ASignal,AStart:Boolean):TWinsock2UDPServerThread;
 var
  WorkBool:LongBool;
  Server:TWinsock2UDPServer;
@@ -9291,7 +9292,7 @@ begin
     if ASignal and (FWait <> INVALID_HANDLE_VALUE) then SemaphoreSignal(FWait);
 
     {Start Thread}
-    Result.Start;
+    if AStart then Result.Start;
    finally
     if Result = nil then Server.Free;
    end;
@@ -9370,13 +9371,24 @@ begin
      begin
       Result:=Thread;
       Exit;
+     end
+    else
+     begin
+      {Check for Suspended Active Thread}
+      {This is a very rare timing case where thread can suspend just after being selected and set active}
+      if ThreadGetState(Thread.Handle) = THREAD_STATE_SUSPENDED then
+       begin
+        if NETWORK_LOG_ENABLED then NetworkLogWarn(nil,'Winsock2 UDP Server Threads: Found Active Thread in Suspended State ThreadId: ' + HandleToHex(Thread.Handle) + ' ThreadCount: ' + IntToStr(Count) + ' SemaphoreCount: ' + IntToStr(SemaphoreCount(FWait)));
+
+        Thread.Start;
+       end;
      end;
 
     Thread:=TWinsock2UDPServerThread(Thread.Next);
    end;
 
   {Create Thread if none found}
-  if Result = nil then Result:=CreateThread((FLimit = 0) or (Count < FLimit),False);
+  if Result = nil then Result:=CreateThread((FLimit = 0) or (Count < FLimit),False,False);
  finally
   ReleaseLock;
  end;
