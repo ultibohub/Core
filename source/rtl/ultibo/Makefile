@@ -396,26 +396,31 @@ override FPCOPT+=@rtl.cfg
 ifeq ($(FPC_VERSION),$(STABLEPREVIOUS))
 override FPCOPT+=-dFPC_PREVIOUS
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 ifeq ($(FPC_VERSION),$(STABLEVERSION))
 override FPCOPT+=-dFPC_STABLE
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 ifeq ($(FPC_VERSION),$(FIXESPREVIOUS))
 override FPCOPT+=-dFPC_FIXES
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 ifeq ($(FPC_VERSION),$(FIXESVERSION))
 override FPCOPT+=-dFPC_FIXES
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 ifeq ($(FPC_VERSION),$(LEGACYVERSION))
 override FPCOPT+=-dFPC_LEGACY
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 ifdef RELEASE
@@ -731,16 +736,16 @@ endif
 OBJPASDIR=$(RTL)/objpas
 GRAPHDIR=$(INC)/graph
 ifeq ($(CPU_OS_TARGET),i386-ultibo)
-override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
+override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase basemath math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
 endif
 ifeq ($(CPU_OS_TARGET),x86_64-ultibo)
-override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
+override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase basemath math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
 endif
 ifeq ($(CPU_OS_TARGET),arm-ultibo)
-override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
+override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase basemath math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
 endif
 ifeq ($(CPU_OS_TARGET),aarch64-ultibo)
-override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
+override TARGET_UNITS+=$(SYSTEMUNIT) $(CPU_UNITS) uuchar objpas iso7185 extpas strings sysutils sortbase basemath math classes fgl macpas typinfo types rtlconsts getopts lineinfo lnfodwrf ctypes $(ULTIBO_UNITS) $(ULTIBO_PLATFORM_UNITS) $(ULTIBO_DRIVER_UNITS) $(ULTIBO_KEYMAP_UNITS) $(ULTIBO_CODEPAGE_UNITS) dos charset cpall sysconst character fpwidestring $(ULTIBO_FONTS) $(ULTIBO_EXTRAS) $(ULTIBO_PLATFORM_EXTRAS)
 endif
 ifeq ($(CPU_OS_TARGET),i386-ultibo)
 override TARGET_IMPLICITUNITS+=exeinfo cp1250 cp1251 cp1252 cp1253 cp1254 cp1255 cp1256 cp1257 cp1258 cp437 cp646 cp850 cp856 cp866 cp874 cp8859_1 cp8859_5 cp8859_2 cp852 unicodenumtable unicodedata
@@ -2166,4 +2171,11 @@ sortbase$(PPUEXT) : compatibility/sortbase.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPU
 else
 sortbase$(PPUEXT) : $(INC)/sortbase.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
 	$(COMPILER) $(INC)/sortbase.pp
+endif
+ifdef COMPATIBILITY_BASEMATH
+basemath$(PPUEXT) : compatibility/basemath.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
+	$(COMPILER) compatibility/basemath.pp
+else
+basemath$(PPUEXT) : $(INC)/basemath.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
+	$(COMPILER) $(INC)/basemath.pp
 endif

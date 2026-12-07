@@ -15,6 +15,7 @@ units=$(SYSTEMUNIT) \
        strings \
        sysutils \
        sortbase \
+       basemath \
        math \
        classes \
        fgl \
@@ -95,30 +96,35 @@ override FPCOPT+=@rtl.cfg
 ifeq ($(FPC_VERSION),$(STABLEPREVIOUS))
 override FPCOPT+=-dFPC_PREVIOUS
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 
 ifeq ($(FPC_VERSION),$(STABLEVERSION))
 override FPCOPT+=-dFPC_STABLE
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 
 ifeq ($(FPC_VERSION),$(FIXESPREVIOUS))
 override FPCOPT+=-dFPC_FIXES
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 
 ifeq ($(FPC_VERSION),$(FIXESVERSION))
 override FPCOPT+=-dFPC_FIXES
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 
 ifeq ($(FPC_VERSION),$(LEGACYVERSION))
 override FPCOPT+=-dFPC_LEGACY
 COMPATIBILITY_SORTBASE=1
+COMPATIBILITY_BASEMATH=1
 COMPATIBILITY_INTRINSICS=1
 endif
 
@@ -800,4 +806,12 @@ sortbase$(PPUEXT) : compatibility/sortbase.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPU
 else
 sortbase$(PPUEXT) : $(INC)/sortbase.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
 	$(COMPILER) $(INC)/sortbase.pp
+endif
+
+ifdef COMPATIBILITY_BASEMATH
+basemath$(PPUEXT) : compatibility/basemath.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
+	$(COMPILER) compatibility/basemath.pp
+else
+basemath$(PPUEXT) : $(INC)/basemath.pp objpas$(PPUEXT) $(SYSTEMUNIT)$(PPUEXT)
+	$(COMPILER) $(INC)/basemath.pp
 endif
