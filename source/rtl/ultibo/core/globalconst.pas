@@ -52,9 +52,9 @@ interface
 {Global constants}
 const
  {Version constants}
- ULTIBO_RELEASE_DATE             = '7 December 2026';
+ ULTIBO_RELEASE_DATE             = '21 December 2026';
  ULTIBO_RELEASE_NAME             = 'Beetroot';
- ULTIBO_RELEASE_VERSION          = '2.6.197';
+ ULTIBO_RELEASE_VERSION          = '2.7.001';
  ULTIBO_RELEASE_VERSION_MAJOR    = 2;
  ULTIBO_RELEASE_VERSION_MINOR    = 6;
  ULTIBO_RELEASE_VERSION_REVISION = 197;
