@@ -1,7 +1,7 @@
 {
 Ultibo implementation of the Wiring API.
 
-Copyright (C) 2021 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -1608,7 +1608,8 @@ begin
     {Check Board Revision}
     Revision:=BoardGetRevision;
     case (Revision and BCM2835_BOARD_REV_MASK) of
-     BCM2835_BOARD_REV_B_I2C0_2,BCM2835_BOARD_REV_B_I2C0_3:begin
+     BCM2835_BOARD_REV_B_I2C0_2,
+     BCM2835_BOARD_REV_B_I2C0_3:begin
        {Revision 1}
        boardRev:=1;
       end;
@@ -1619,8 +1620,10 @@ begin
       end;
     end;
    end;
-  MACHINE_TYPE_BCM2709,MACHINE_TYPE_BCM2710,MACHINE_TYPE_BCM2711:begin
-    {Pi 2/3}
+  MACHINE_TYPE_BCM2709,
+  MACHINE_TYPE_BCM2710,
+  MACHINE_TYPE_BCM2711:begin
+    {Pi 2/3/4}
     {Revision 2}
     boardRev:=2;
    end;
