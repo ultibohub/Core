@@ -5827,6 +5827,7 @@ var
  CS:LongWord;
  Data:PDMAData;
  Offset:LongInt; {Allow for negative stride}
+ Remain:LongInt;
  DMA:PBCM2710DMAHost;
  Request:PDMARequest;
 begin
@@ -5946,11 +5947,13 @@ begin
             else
              begin
               Offset:=0;
-              while Offset < Data.Size do
+              Remain:=Data.Size;
+              while Remain > 0 do
                begin
                 InvalidateDataCacheRange(PtrUInt(Data.Dest + Offset),Data.StrideLength);
 
-                Inc(Offset,Data.DestStride);
+                Inc(Offset,Data.StrideLength + Data.DestStride);
+                Dec(Remain,Data.StrideLength);
                end;
              end;
            end;
@@ -5995,6 +5998,7 @@ procedure BCM2710DMADataToControlBlock(Request:PDMARequest;Data:PDMAData;Block:P
 var
  Count:LongWord;
  Offset:LongInt; {Allow for negative stride}
+ Remain:LongInt;
  Shift:LongWord;
  Burst:LongWord;
  Peripheral:Boolean;
@@ -6199,11 +6203,13 @@ begin
         else
          begin
           Offset:=0;
-          while Offset < Data.Size do
+          Remain:=Data.Size;
+          while Remain > 0 do
            begin
             CleanDataCacheRange(PtrUInt(Data.Source + Offset),Data.StrideLength);
 
-            Inc(Offset,Data.SourceStride);
+            Inc(Offset,Data.StrideLength + Data.SourceStride);
+            Dec(Remain,Data.StrideLength);
            end;
          end;
        end;
