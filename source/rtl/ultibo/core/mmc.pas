@@ -2285,6 +2285,7 @@ type
   SDStatusData:TSDStatusData;
   SDSwitchData:TSDSwitchData;
   SDConfigurationData:TSDConfigurationData;
+  SerialNumber:PChar;                              {Product Serial Number from Card Identification Data (CID)}
   {SDIO Properties}
   CCCR:PSDIOCCCR;                                  {SDIO Common Card Register Information}
   CIS:PSDIOCIS;                                    {SDIO Common CIS (Card Information Structure) Information}
@@ -2873,6 +2874,8 @@ function MMCBusWidthToString(BusWidth:LongWord):String;
 function MMCDriverTypeToString(DriverType:LongWord):String;
 function MMCSignalVoltageToString(SignalVoltage:LongWord):String;
 
+function MMCManufacturerIdToString(ManufacturerId:Byte):String;
+
 function MMCDeviceTypeToString(MMCType:LongWord):String;
 function MMCDeviceStateToString(MMCState:LongWord):String;
 
@@ -2896,6 +2899,8 @@ function SDGetSwitchValue(MMC:PMMCDevice;Value:LongWord):LongWord;
 
 function SDVersionToString(Version:LongWord):String;
 function SDBusWidthToString(BusWidth:LongWord):String;
+
+function SDManufacturerIdToString(ManufacturerId:Byte):String;
 
 {==============================================================================}
 {SDIO Helper Functions}
@@ -5843,6 +5848,8 @@ end;
 
 function MMCDeviceDecodeCardIdentification(MMC:PMMCDevice):LongWord;
 {Given a 128-bit response, decode to our card CID structure}
+var
+ WorkBuffer:String;
 begin
  {}
  Result:=MMC_STATUS_INVALID_PARAMETER;
@@ -5901,6 +5908,42 @@ begin
     Result:=MMC_STATUS_SUCCESS;
    end;
  end;
+
+ {Get Manufacturer, Product, Revision and Serial}
+ if Result = MMC_STATUS_SUCCESS then
+  begin
+   {Vendor}
+   WorkBuffer:=MMCManufacturerIdToString(MMC.CardIdentificationData.ManufacturerId);
+   if Length(WorkBuffer) > 0 then
+    begin
+     MMC.Storage.Vendor:=AllocMem(Length(WorkBuffer) + 1);
+     if MMC.Storage.Vendor <> nil then StrLCopy(MMC.Storage.Vendor,PChar(WorkBuffer),Length(WorkBuffer));
+    end;
+
+   {Product}
+   WorkBuffer:=MMC.CardIdentificationData.ProductName;
+   if Length(WorkBuffer) > 0 then
+    begin
+     MMC.Storage.Product:=AllocMem(Length(WorkBuffer) + 1);
+     if MMC.Storage.Product <> nil then StrLCopy(MMC.Storage.Product,PChar(WorkBuffer),Length(WorkBuffer));
+    end;
+
+   {Revision}
+   if MMC.CardIdentificationData.ProductRevision <> 0 then
+    begin
+     WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductRevision);
+     MMC.Storage.Revision:=AllocMem(Length(WorkBuffer) + 1);
+     if MMC.Storage.Revision <> nil then StrLCopy(MMC.Storage.Revision,PChar(WorkBuffer),Length(WorkBuffer));
+    end;
+
+   {Serial Number}
+   if MMC.CardIdentificationData.ProductSerialNumber <> 0 then
+    begin
+     WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductSerialNumber);
+     MMC.SerialNumber:=AllocMem(Length(WorkBuffer) + 1);
+     if MMC.SerialNumber <> nil then StrLCopy(MMC.SerialNumber,PChar(WorkBuffer),Length(WorkBuffer));
+    end;
+  end;
 
  {Log Card Identification}
  {$IFDEF MMC_DEBUG}
@@ -7724,6 +7767,7 @@ begin
  Result.DeviceSendCommand:=nil;
  Result.DeviceSetIOS:=nil;
  Result.Lock:=INVALID_HANDLE_VALUE;
+ Result.SerialNumber:=nil;
 
  {Create Lock}
  Result.Lock:=MutexCreateEx(False,MUTEX_DEFAULT_SPINCOUNT,MUTEX_FLAG_RECURSIVE);
@@ -7783,6 +7827,9 @@ begin
      FreeMem(MMC.ExtendedCardSpecific);
     end;
   end;
+
+ {Update MMC}
+ if MMC.SerialNumber <> nil then FreeMem(MMC.SerialNumber);
 
  {Release Functions}
  for Count:=0 to SDIO_MAX_FUNCTIONS - 1 do
@@ -8859,6 +8906,8 @@ end;
 
 function SDDeviceDecodeCardIdentification(MMC:PMMCDevice):LongWord;
 {Given a 128-bit response, decode to our card CID structure}
+var
+ WorkBuffer:String;
 begin
  {}
  Result:=MMC_STATUS_INVALID_PARAMETER;
@@ -8886,6 +8935,39 @@ begin
  MMC.CardIdentificationData.ManufacturingMonth:=SDGetCIDValue(MMC,MMC_CID_MDT_MONTH);
  MMC.CardIdentificationData.ManufacturingYear:=SDGetCIDValue(MMC,MMC_CID_MDT_YEAR);
  MMC.CardIdentificationData.CRC:=SDGetCIDValue(MMC,MMC_CID_CRC);
+
+ {Get Manufacturer, Product, Revision and Serial}
+ {Vendor}
+ WorkBuffer:=SDManufacturerIdToString(MMC.CardIdentificationData.ManufacturerId);
+ if Length(WorkBuffer) > 0 then
+  begin
+   MMC.Storage.Vendor:=AllocMem(Length(WorkBuffer) + 1);
+   if MMC.Storage.Vendor <> nil then StrLCopy(MMC.Storage.Vendor,PChar(WorkBuffer),Length(WorkBuffer));
+  end;
+
+ {Product}
+ WorkBuffer:=MMC.CardIdentificationData.ProductName;
+ if Length(WorkBuffer) > 0 then
+  begin
+   MMC.Storage.Product:=AllocMem(Length(WorkBuffer) + 1);
+   if MMC.Storage.Product <> nil then StrLCopy(MMC.Storage.Product,PChar(WorkBuffer),Length(WorkBuffer));
+  end;
+
+ {Revision}
+ if MMC.CardIdentificationData.ProductRevision <> 0 then
+  begin
+   WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductRevision);
+   MMC.Storage.Revision:=AllocMem(Length(WorkBuffer) + 1);
+   if MMC.Storage.Revision <> nil then StrLCopy(MMC.Storage.Revision,PChar(WorkBuffer),Length(WorkBuffer));
+  end;
+
+ {Serial Number}
+ if MMC.CardIdentificationData.ProductSerialNumber <> 0 then
+  begin
+   WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductSerialNumber);
+   MMC.SerialNumber:=AllocMem(Length(WorkBuffer) + 1);
+   if MMC.SerialNumber <> nil then StrLCopy(MMC.SerialNumber,PChar(WorkBuffer),Length(WorkBuffer));
+  end;
 
  {Log Card Identification}
  {$IFDEF MMC_DEBUG}
@@ -15982,6 +16064,33 @@ end;
 
 {==============================================================================}
 
+function MMCManufacturerIdToString(ManufacturerId:Byte):String;
+{Translates an MMC manufacturer id into a string}
+{List obtained from https://github.com/mhei/mmc-utils/blob/master/lsmmc.c}
+begin
+ {}
+ Result:='';
+
+ case ManufacturerId of
+  $00,
+  $45:Result:='SanDisk';
+  $02:Result:='Kingston/SanDisk';
+  $03,
+  $11:Result:='Toshiba';
+  $05,
+  $06:Result:='Unknown';
+  $13,
+  $fe:Result:='Micron';
+  $15:Result:='Samsung/SanDisk/LG';
+  $2c,
+  $70:Result:='Kingston';
+  $37:Result:='KingMax';
+  $44:Result:='ATP';
+ end;
+end;
+
+{==============================================================================}
+
 function MMCDeviceTypeToString(MMCType:LongWord):String;
 begin
  {}
@@ -16366,6 +16475,40 @@ begin
  case BusWidth of
   SD_BUS_WIDTH_1:Result:='SD_BUS_WIDTH_1';
   SD_BUS_WIDTH_4:Result:='SD_BUS_WIDTH_4';
+ end;
+end;
+
+{==============================================================================}
+
+function SDManufacturerIdToString(ManufacturerId:Byte):String;
+{Translates an SD manufacturer id into a string}
+{List obtained from https://github.com/mhei/mmc-utils/blob/master/lsmmc.c}
+begin
+ {}
+ Result:='';
+
+ case ManufacturerId of
+  $01:Result:='Panasonic';
+  $02:Result:='Toshiba/Kingston/Viking';
+  $03,
+  $30:Result:='SanDisk';
+  $08,
+  $31:Result:='Silicon Power';
+  $18:Result:='Infineon';
+  $1b:Result:='Transcend/Samsung';
+  $1c,
+  $1e,
+  $74:Result:='Transcend';
+  $1d:Result:='Corsair/AData';
+  $1f,
+  $41:Result:='Kingston';
+  $27:Result:='Delkin/Phison';
+  $28:Result:='Lexar';
+  $33,
+  $6f:Result:='STMicroelectronics';
+  $76:Result:='Patriot';
+  $82:Result:='Gobe/Sony';
+  $89:Result:='Unknown';
  end;
 end;
 
@@ -17310,48 +17453,71 @@ begin
        Result:=ERROR_NOT_SUPPORTED;
       end;
      STORAGE_CONTROL_GET_VENDORID:begin
-       {Get Vendor ID}
-       Argument2:=0;
-       //To Do
+       {Get Vendor ID (OEM ID)}
+       Argument2:=MMC.CardIdentificationData.OEMId;
 
        {Return Result}
        Result:=ERROR_SUCCESS;
       end;
      STORAGE_CONTROL_GET_PRODUCTID:begin
-       {Get Product ID}
+       {Get Product ID (No Product ID on MMC/eMMC/SD)}
        Argument2:=0;
-       //To Do
 
        {Return Result}
        Result:=ERROR_SUCCESS;
       end;
      STORAGE_CONTROL_GET_SERIAL:begin
        {Get Serial No}
-       Argument2:=0;
-       //To Do
+       if MMC.SerialNumber = nil then
+        begin
+         {Return Result}
+         Result:=ERROR_OPERATION_FAILED;
+         Exit;
+        end;
+
+       Argument2:=PtrUInt(MMC.SerialNumber);
 
        {Return Result}
        Result:=ERROR_SUCCESS;
       end;
      STORAGE_CONTROL_GET_REVISION:begin
        {Get Revision No}
-       Argument2:=0;
-       //To Do
+       if Storage.Revision = nil then
+        begin
+         {Return Result}
+         Result:=ERROR_OPERATION_FAILED;
+         Exit;
+        end;
+
+       Argument2:=PtrUInt(Storage.Revision);
 
        {Return Result}
        Result:=ERROR_SUCCESS;
       end;
      STORAGE_CONTROL_GET_PRODUCT:begin
        {Get Product Name}
-       Argument2:=0;
-       //To Do
+       if Storage.Product = nil then
+        begin
+         {Return Result}
+         Result:=ERROR_OPERATION_FAILED;
+         Exit;
+        end;
+
+       Argument2:=PtrUInt(Storage.Product);
 
        {Return Result}
        Result:=ERROR_SUCCESS;
       end;
      STORAGE_CONTROL_GET_MANUFACTURER:begin
        {Get Manufacturer Name}
-       //To Do
+       if Storage.Vendor = nil then
+        begin
+         {Return Result}
+         Result:=ERROR_OPERATION_FAILED;
+         Exit;
+        end;
+
+       Argument2:=PtrUInt(Storage.Vendor);
 
        {Return Result}
        Result:=ERROR_SUCCESS;
