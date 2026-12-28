@@ -52,12 +52,12 @@ interface
 {Global constants}
 const
  {Version constants}
- ULTIBO_RELEASE_DATE             = '21 December 2026';
+ ULTIBO_RELEASE_DATE             = '28 December 2026';
  ULTIBO_RELEASE_NAME             = 'Beetroot';
- ULTIBO_RELEASE_VERSION          = '2.7.001';
+ ULTIBO_RELEASE_VERSION          = '2.7.003';
  ULTIBO_RELEASE_VERSION_MAJOR    = 2;
- ULTIBO_RELEASE_VERSION_MINOR    = 6;
- ULTIBO_RELEASE_VERSION_REVISION = 197;
+ ULTIBO_RELEASE_VERSION_MINOR    = 7;
+ ULTIBO_RELEASE_VERSION_REVISION = 003;
 
  FPC_COMPILER_VERSION = {$I %FPCVERSION%}; {The version of FPC used to compile the RTL}
 

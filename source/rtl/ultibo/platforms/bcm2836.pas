@@ -1,7 +1,7 @@
 {
 Ultibo Definitions specific to the Broadcom 2836 System on chip.
 
-Copyright (C) 2023 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -1419,12 +1419,19 @@ const
  BCM2836_BOARD_REVISION_MODEL_400            = (19 shl 4);  {Pi 400 (Cannot occur on BCM2836)}
  BCM2836_BOARD_REVISION_MODEL_CM4            = (20 shl 4);  {Compute Module 4 (Cannot occur on BCM2836)}
  BCM2836_BOARD_REVISION_MODEL_CM4S           = (21 shl 4);  {Compute Module 4S (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_MODEL_UNKNOWN_3      = (22 shl 4);  {Unknown}
+ BCM2836_BOARD_REVISION_MODEL_5              = (23 shl 4);  {Model 5 (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_MODEL_CM5            = (24 shl 4);  {Compute Module 5 (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_MODEL_500            = (25 shl 4);  {Pi 500 / 500+ (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_MODEL_CM5LITE        = (26 shl 4);  {Compute Module 5 Lite (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_MODEL_CM0            = (27 shl 4);  {Compute Module 0}
 
  BCM2836_BOARD_REVISION_PROCESSOR_MASK       = ($F shl 12); {Processor Type}
  BCM2836_BOARD_REVISION_PROCESSOR_BCM2835    = (0 shl 12);  {BCM2835 (Cannot occur on BCM2836)}
  BCM2836_BOARD_REVISION_PROCESSOR_BCM2836    = (1 shl 12);  {BCM2836}
  BCM2836_BOARD_REVISION_PROCESSOR_BCM2837    = (2 shl 12);  {BCM2837}
- BCM2836_BOARD_REVISION_PROCESSOR_BCM2838    = (3 shl 12);  {BCM2838 (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_PROCESSOR_BCM2838    = (3 shl 12);  {BCM2838 or BCM2711 (Cannot occur on BCM2836)}
+ BCM2836_BOARD_REVISION_PROCESSOR_BCM2839    = (4 shl 12);  {BCM2839 or BCM2712 (Cannot occur on BCM2836)}
 
  BCM2836_BOARD_REVISION_MANUFACTURER_MASK       = ($F shl 16); {Manufacturer}
  BCM2836_BOARD_REVISION_MANUFACTURER_SONY       = (0 shl 16);  {Sony}
@@ -1437,10 +1444,12 @@ const
  BCM2836_BOARD_REVISION_MEMORY_MASK          = ($7 shl 20); {Memory Size}
  BCM2836_BOARD_REVISION_MEMORY_256M          = (0 shl 20);  {256M}
  BCM2836_BOARD_REVISION_MEMORY_512M          = (1 shl 20);  {512M}
- BCM2836_BOARD_REVISION_MEMORY_1024M         = (2 shl 20);  {1024M}
- BCM2836_BOARD_REVISION_MEMORY_2048M         = (3 shl 20);  {2048M}
- BCM2836_BOARD_REVISION_MEMORY_4096M         = (4 shl 20);  {4096M}
- BCM2836_BOARD_REVISION_MEMORY_8192M         = (5 shl 20);  {8192M}
+ BCM2836_BOARD_REVISION_MEMORY_1024M         = (2 shl 20);  {1024M / 1G}
+ BCM2836_BOARD_REVISION_MEMORY_2048M         = (3 shl 20);  {2048M / 2G}
+ BCM2836_BOARD_REVISION_MEMORY_4096M         = (4 shl 20);  {4096M / 4G}
+ BCM2836_BOARD_REVISION_MEMORY_8192M         = (5 shl 20);  {8192M / 8G}
+ BCM2836_BOARD_REVISION_MEMORY_16384M        = (6 shl 20);  {16384M / 16G}
+ BCM2836_BOARD_REVISION_MEMORY_OTHER         = (7 shl 20);  {Memory capacity can be determined from the rpi-sdram-size-gbit firmware parameter}
 
  BCM2836_BOARD_REVISION_ENCODED_FLAG         = (1 shl 23);  {Encoded Flag, if set then revision uses this encoding}
 
