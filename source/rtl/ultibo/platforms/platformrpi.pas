@@ -1,7 +1,7 @@
 {
 Ultibo Platform interface unit for Raspberry Pi.
 
-Copyright (C) 2024 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -1382,14 +1382,16 @@ begin
 
  {Setup LEDs}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Activity LED}
     ACTIVITY_LED_PIN:=GPIO_PIN_16;
     ACTIVITY_LED_PULL:=GPIO_PULL_NONE;
     ACTIVITY_LED_FUNCTION:=GPIO_FUNCTION_OUT;
     ACTIVITY_LED_ACTIVE_LOW:=True;
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {Power LED}
     POWER_LED_PIN:=GPIO_PIN_35;
     POWER_LED_PULL:=GPIO_PULL_NONE;
@@ -1402,7 +1404,8 @@ begin
     ACTIVITY_LED_FUNCTION:=GPIO_FUNCTION_OUT;
     ACTIVITY_LED_ACTIVE_LOW:=False;
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Activity LED}
     ACTIVITY_LED_PIN:=GPIO_PIN_47;
     ACTIVITY_LED_PULL:=GPIO_PULL_NONE;
@@ -1481,7 +1484,9 @@ begin
 
  {Setup LAN}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIB,BOARD_TYPE_RPI_COMPUTE,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIB,
+  BOARD_TYPE_RPI_COMPUTE,
+  BOARD_TYPE_RPIB_PLUS:begin
     SMSC95XX_MAC_ADDRESS:=BoardGetMACAddress;
    end;
  end;
@@ -1920,16 +1925,19 @@ procedure RPiPowerLEDEnable;
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Not Supported}
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {Disable Pull Up/Down}
     GPIOPullSelect(GPIO_PIN_35,GPIO_PULL_NONE);
     {Enable Output}
     GPIOFunctionSelect(GPIO_PIN_35,GPIO_FUNCTION_OUT);
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Not Supported}
    end;
  end;
@@ -1941,14 +1949,17 @@ procedure RPiPowerLEDOn;
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Not Supported}
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {LED On}
     GPIOOutputSet(GPIO_PIN_35,GPIO_LEVEL_HIGH);
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Not Supported}
    end;
  end;
@@ -1960,14 +1971,17 @@ procedure RPiPowerLEDOff;
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Not Supported}
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {LED Off}
     GPIOOutputSet(GPIO_PIN_35,GPIO_LEVEL_LOW);
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Not Supported}
    end;
  end;
@@ -1981,7 +1995,8 @@ var
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2002,7 +2017,10 @@ begin
       GPIOFunctionSelect(GPIO_PIN_16,GPIO_FUNCTION_OUT);
      end;
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS,BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS,
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2032,7 +2050,8 @@ procedure RPiActivityLEDOn;
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2045,7 +2064,8 @@ begin
       GPIOOutputSet(GPIO_PIN_16,GPIO_LEVEL_LOW);
      end;
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2058,7 +2078,8 @@ begin
       GPIOOutputSet(GPIO_PIN_47,GPIO_LEVEL_HIGH);
      end;
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2080,7 +2101,8 @@ procedure RPiActivityLEDOff;
 begin
  {}
  case BOARD_TYPE of
-  BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+  BOARD_TYPE_RPIA,
+  BOARD_TYPE_RPIB:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2093,7 +2115,8 @@ begin
       GPIOOutputSet(GPIO_PIN_16,GPIO_LEVEL_HIGH);
      end;
    end;
-  BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS:begin
+  BOARD_TYPE_RPIA_PLUS,
+  BOARD_TYPE_RPIB_PLUS:begin
     {Check Available}
     if not GPIOAvailable then
      begin
@@ -2106,7 +2129,8 @@ begin
       GPIOOutputSet(GPIO_PIN_47,GPIO_LEVEL_LOW);
      end;
    end;
-  BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+  BOARD_TYPE_RPI_ZERO,
+  BOARD_TYPE_RPI_ZERO_W:begin
     {Check Available}
     if not GPIOAvailable then
      begin

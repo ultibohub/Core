@@ -1,7 +1,7 @@
 {
 Ultibo BCM2708 interface unit.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -6413,7 +6413,11 @@ begin
      GPIO_PIN_41:begin
        {Check Board Type}
        case BoardType of
-        BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS,BOARD_TYPE_RPI2B,BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+        BOARD_TYPE_RPIA_PLUS,
+        BOARD_TYPE_RPIB_PLUS,
+        BOARD_TYPE_RPI2B,
+        BOARD_TYPE_RPI_ZERO,
+        BOARD_TYPE_RPI_ZERO_W:begin
           {Do Not Set}
           Exit;
          end;
@@ -6427,7 +6431,11 @@ begin
      GPIO_PIN_45:begin
        {Check Board Type}
        case BoardType of
-        BOARD_TYPE_RPI3B,BOARD_TYPE_RPI3B_PLUS,BOARD_TYPE_RPI3A_PLUS,BOARD_TYPE_RPI_ZERO2_W:begin
+        BOARD_TYPE_RPI3B,
+        BOARD_TYPE_RPI3B_PLUS,
+        BOARD_TYPE_RPI3A_PLUS,
+        BOARD_TYPE_RPI_ZERO2_W,
+        BOARD_TYPE_RPI_COMPUTE0:begin
           {Do Not Set}
           Exit;
          end;
@@ -6532,7 +6540,11 @@ begin
      GPIO_PIN_41:begin
        {Check Board Type}
        case BoardType of
-        BOARD_TYPE_RPIA_PLUS,BOARD_TYPE_RPIB_PLUS,BOARD_TYPE_RPI2B,BOARD_TYPE_RPI_ZERO,BOARD_TYPE_RPI_ZERO_W:begin
+        BOARD_TYPE_RPIA_PLUS,
+        BOARD_TYPE_RPIB_PLUS,
+        BOARD_TYPE_RPI2B,
+        BOARD_TYPE_RPI_ZERO,
+        BOARD_TYPE_RPI_ZERO_W:begin
           {Do Not Reset}
          end;
         else
@@ -6545,7 +6557,11 @@ begin
      GPIO_PIN_45:begin
        {Check Board Type}
        case BoardType of
-        BOARD_TYPE_RPI3B,BOARD_TYPE_RPI3B_PLUS,BOARD_TYPE_RPI3A_PLUS,BOARD_TYPE_RPI_ZERO2_W:begin
+        BOARD_TYPE_RPI3B,
+        BOARD_TYPE_RPI3B_PLUS,
+        BOARD_TYPE_RPI3A_PLUS,
+        BOARD_TYPE_RPI_ZERO2_W,
+        BOARD_TYPE_RPI_COMPUTE0:begin
           {Do Not Reset}
          end;
         else
@@ -8554,8 +8570,12 @@ begin
 
  {Enable GPIO Pins}
  case BoardGetType of
-  BOARD_TYPE_RPI3B,BOARD_TYPE_RPI3B_PLUS,BOARD_TYPE_RPI3A_PLUS,BOARD_TYPE_RPI_ZERO2_W:begin
-    {On Raspberry Pi 3B/B+/A+/Zero2W UART0 may be connected to the Bluetooth on pins 32 and 33}
+  BOARD_TYPE_RPI3B,
+  BOARD_TYPE_RPI3B_PLUS,
+  BOARD_TYPE_RPI3A_PLUS,
+  BOARD_TYPE_RPI_ZERO2_W,
+  BOARD_TYPE_RPI_COMPUTE0:begin
+    {On Raspberry Pi 3B/B+/A+/Zero2W/CM0 UART0 may be connected to the Bluetooth on pins 32 and 33}
     GPIOFunctionSelect(GPIO_PIN_32,GPIO_FUNCTION_IN);
     GPIOFunctionSelect(GPIO_PIN_33,GPIO_FUNCTION_IN);
    end;
@@ -8569,7 +8589,8 @@ begin
  if FlowControl > SERIAL_FLOW_NONE then
   begin
    case BoardGetType of
-    BOARD_TYPE_RPIA,BOARD_TYPE_RPIB:begin
+    BOARD_TYPE_RPIA,
+    BOARD_TYPE_RPIB:begin
       {On the Raspberry Pi A and B the RTS/CTS lines are available on header P5 (GPIO 30/31)}
       GPIOPullSelect(GPIO_PIN_30,GPIO_PULL_NONE);
       GPIOFunctionSelect(GPIO_PIN_30,GPIO_FUNCTION_ALT3);

@@ -54,10 +54,10 @@ const
  {Version constants}
  ULTIBO_RELEASE_DATE             = '28 December 2026';
  ULTIBO_RELEASE_NAME             = 'Beetroot';
- ULTIBO_RELEASE_VERSION          = '2.7.003';
+ ULTIBO_RELEASE_VERSION          = '2.7.005';
  ULTIBO_RELEASE_VERSION_MAJOR    = 2;
  ULTIBO_RELEASE_VERSION_MINOR    = 7;
- ULTIBO_RELEASE_VERSION_REVISION = 003;
+ ULTIBO_RELEASE_VERSION_REVISION = 005;
 
  FPC_COMPILER_VERSION = {$I %FPCVERSION%}; {The version of FPC used to compile the RTL}
 
@@ -1075,6 +1075,7 @@ const
  BOARD_TYPE_RPI400            = 32; {Raspberry Pi 400}
  BOARD_TYPE_RPI_COMPUTE4      = 33; {Raspberry Pi Compute Module 4}
  BOARD_TYPE_RPI_ZERO2_W       = 34; {Raspberry Pi Model Zero 2 W}
+ BOARD_TYPE_RPI_COMPUTE0      = 35; {Raspberry Pi Compute Module 0}
 
 {==============================================================================}
 const

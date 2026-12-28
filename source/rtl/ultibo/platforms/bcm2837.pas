@@ -14,6 +14,7 @@ Boards
  Raspberry Pi 3 - Model B/B+/A+
  Raspberry Pi CM3/CM3+
  Raspberry Pi - Model Zero2 W
+ Raspberry Pi CM0
 
 Licence
 =======

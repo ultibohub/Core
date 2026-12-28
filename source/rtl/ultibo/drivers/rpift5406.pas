@@ -1,7 +1,7 @@
 {
 Raspberry Pi FT5406 Touch Driver.
 
-Copyright (C) 2022 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -20,6 +20,7 @@ Boards
  Raspberry Pi 400
  Raspberry Pi CM4
  Raspberry Pi - Model Zero2 W
+ Raspberry Pi CM0
 
 Licence
 =======
@@ -493,7 +494,8 @@ begin
       BOARD_TYPE_RPI4B,
       BOARD_TYPE_RPI400,
       BOARD_TYPE_RPI_COMPUTE4,
-      BOARD_TYPE_RPI_ZERO2_W:begin
+      BOARD_TYPE_RPI_ZERO2_W,
+      BOARD_TYPE_RPI_COMPUTE0:begin
         {Allocate Non Cached}
         Buffer:=AllocNoCacheAlignedMem(Size,DMA_ALIGNMENT);
        end;

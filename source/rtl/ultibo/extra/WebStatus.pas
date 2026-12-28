@@ -1,7 +1,7 @@
 {
 Ultibo Web Status unit.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -3518,7 +3518,9 @@ begin
  MaxClock:=CLOCK_ID_SPI3;
  MaxPower:=POWER_ID_CCP2TX;
  case BoardGetType of
-  BOARD_TYPE_RPI4B,BOARD_TYPE_RPI400,BOARD_TYPE_RPI_COMPUTE4:begin
+  BOARD_TYPE_RPI4B,
+  BOARD_TYPE_RPI400,
+  BOARD_TYPE_RPI_COMPUTE4:begin
     MaxClock:=CLOCK_ID_SPI9;
     MaxPower:=POWER_ID_SPI9;
    end;

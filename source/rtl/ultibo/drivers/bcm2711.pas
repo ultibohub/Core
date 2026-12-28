@@ -1,7 +1,7 @@
 {
 Ultibo BCM2711 interface unit.
 
-Copyright (C) 2025 - SoftOz Pty Ltd.
+Copyright (C) 2026 - SoftOz Pty Ltd.
 
 Arch
 ====
@@ -9659,7 +9659,9 @@ begin
 
  {Enable GPIO Pins}
  case BoardGetType of
-  BOARD_TYPE_RPI4B,BOARD_TYPE_RPI400,BOARD_TYPE_RPI_COMPUTE4:begin
+  BOARD_TYPE_RPI4B,
+  BOARD_TYPE_RPI400,
+  BOARD_TYPE_RPI_COMPUTE4:begin
     {On Raspberry Pi 4B/400/CM4 UART0 may be connected to the Bluetooth on pins 32 and 33}
     if PBCM2711UART0Device(UART).Id = 0 then
      begin
