@@ -5931,7 +5931,8 @@ begin
    {Revision}
    if MMC.CardIdentificationData.ProductRevision <> 0 then
     begin
-     WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductRevision);
+     {Note: ProductRevision is BCD so 0x80 is revision 8.0, HardwareRevision is the high nibble and FirmwareRevision is the low nibble}
+     WorkBuffer:=IntToStr(MMC.CardIdentificationData.HardwareRevision) + '.' + IntToStr(MMC.CardIdentificationData.FirmwareRevision);
      MMC.Storage.Revision:=AllocMem(Length(WorkBuffer) + 1);
      if MMC.Storage.Revision <> nil then StrLCopy(MMC.Storage.Revision,PChar(WorkBuffer),Length(WorkBuffer));
     end;
@@ -5955,7 +5956,7 @@ begin
      MMCLogDebug(nil,'  ManufacturerId = ' + IntToStr(MMC.CardIdentificationData.ManufacturerId));
      MMCLogDebug(nil,'  OEMId = ' + IntToStr(MMC.CardIdentificationData.OEMId));
      MMCLogDebug(nil,'  ProductName = ' + MMC.CardIdentificationData.ProductName);
-     MMCLogDebug(nil,'  ProductRevision = ' + IntToStr(MMC.CardIdentificationData.ProductRevision));
+     MMCLogDebug(nil,'  ProductRevision = ' + IntToHex(MMC.CardIdentificationData.ProductRevision,2));
      MMCLogDebug(nil,'  HardwareRevision = ' + IntToStr(MMC.CardIdentificationData.HardwareRevision));
      MMCLogDebug(nil,'  FirmwareRevision = ' + IntToStr(MMC.CardIdentificationData.FirmwareRevision));
      MMCLogDebug(nil,'  ProductSerialNumber = ' + IntToStr(MMC.CardIdentificationData.ProductSerialNumber));
@@ -6948,6 +6949,8 @@ begin
    FillChar(MMC.SDStatusData,SizeOf(TSDStatusData),0);
    FillChar(MMC.SDSwitchData,SizeOf(TSDSwitchData),0);
    FillChar(MMC.SDConfigurationData,SizeOf(TSDConfigurationData),0);
+   if MMC.SerialNumber <> nil then FreeMem(MMC.SerialNumber);
+   MMC.SerialNumber:=nil;
 
    {Check Storage}
    if MMC.Storage <> nil then
@@ -8956,7 +8959,8 @@ begin
  {Revision}
  if MMC.CardIdentificationData.ProductRevision <> 0 then
   begin
-   WorkBuffer:=IntToStr(MMC.CardIdentificationData.ProductRevision);
+   {Note: ProductRevision is BCD so 0x80 is revision 8.0, HardwareRevision is the high nibble and FirmwareRevision is the low nibble}
+   WorkBuffer:=IntToStr(MMC.CardIdentificationData.HardwareRevision) + '.' + IntToStr(MMC.CardIdentificationData.FirmwareRevision);
    MMC.Storage.Revision:=AllocMem(Length(WorkBuffer) + 1);
    if MMC.Storage.Revision <> nil then StrLCopy(MMC.Storage.Revision,PChar(WorkBuffer),Length(WorkBuffer));
   end;
@@ -8977,7 +8981,7 @@ begin
    MMCLogDebug(nil,'  ManufacturerId = ' + IntToStr(MMC.CardIdentificationData.ManufacturerId));
    MMCLogDebug(nil,'  OEMId = ' + IntToStr(MMC.CardIdentificationData.OEMId));
    MMCLogDebug(nil,'  ProductName = ' + MMC.CardIdentificationData.ProductName);
-   MMCLogDebug(nil,'  ProductRevision = ' + IntToStr(MMC.CardIdentificationData.ProductRevision));
+   MMCLogDebug(nil,'  ProductRevision = ' + IntToHex(MMC.CardIdentificationData.ProductRevision,2));
    MMCLogDebug(nil,'  HardwareRevision = ' + IntToStr(MMC.CardIdentificationData.HardwareRevision));
    MMCLogDebug(nil,'  FirmwareRevision = ' + IntToStr(MMC.CardIdentificationData.FirmwareRevision));
    MMCLogDebug(nil,'  ProductSerialNumber = ' + IntToStr(MMC.CardIdentificationData.ProductSerialNumber));

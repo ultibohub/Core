@@ -3492,6 +3492,7 @@ begin
  {Add Firmware Revision}
  AddBlank(AResponse);
  AddItem(AResponse,'Firmware Revision:','0x' + IntToHex(FirmwareGetRevision,8) + ' (' + IntToStr(FirmwareGetRevision) + ')');
+ AddItem(AResponse,'Firmware Build Date:',NormalizedDateTimeToStr(UnixTimeToDateTime(FirmwareGetRevision)));
 
  {Add Machine Type}
  AddBlank(AResponse);
@@ -8110,6 +8111,16 @@ begin
         if MMCDevice.Storage <> nil then WorkBuffer:=DeviceGetName(@MMCDevice.Storage.Device);
         AddItem(AResponse,'Storage:',WorkBuffer);
 
+        if MMCDevice.Storage <> nil then
+         begin
+          AddBlank(AResponse);
+          AddItemEx(AResponse,'Vendor:',String(MMCDevice.Storage.Vendor),5);
+          AddItemEx(AResponse,'Product:',String(MMCDevice.Storage.Product),5);
+          AddItemEx(AResponse,'Revision:',String(MMCDevice.Storage.Revision),5);
+          AddBlank(AResponse);
+          AddItemEx(AResponse,'SerialNumber:',String(MMCDevice.SerialNumber),5);
+         end;
+
         FlagNames.Free;
        end;
       DEVICE_CLASS_SDHCI:begin
@@ -10197,6 +10208,16 @@ begin
      WorkBuffer:='None';
      if MMCDevice.Storage <> nil then WorkBuffer:=DeviceGetName(@MMCDevice.Storage.Device);
      AddItem(AResponse,'Storage:',WorkBuffer);
+
+     if MMCDevice.Storage <> nil then
+      begin
+       AddBlank(AResponse);
+       AddItemEx(AResponse,'Vendor:',String(MMCDevice.Storage.Vendor),5);
+       AddItemEx(AResponse,'Product:',String(MMCDevice.Storage.Product),5);
+       AddItemEx(AResponse,'Revision:',String(MMCDevice.Storage.Revision),5);
+       AddBlank(AResponse);
+       AddItemEx(AResponse,'SerialNumber:',String(MMCDevice.SerialNumber),5);
+      end;
 
      case MMCDevice.Device.DeviceType of
       MMC_TYPE_SDIO,MMC_TYPE_SD_COMBO:begin
